@@ -25,7 +25,7 @@ pub fn experiment_details(props: &Props) -> Html {
             let ns = ns.clone();
             let name = name.clone();
             wasm_bindgen_futures::spawn_local(async move {
-                let url = format!("/experiments/{}/{}/status", ns, name);
+                let url = format!("/api/experiments/{}/{}/status", ns, name);
                 if let Ok(resp) = Request::get(&url).send().await {
                     if let Ok(json) = resp.json::<StatusDto>().await { status.set(json); }
                 }
@@ -41,7 +41,7 @@ pub fn experiment_details(props: &Props) -> Html {
             let ns = ns.clone();
             let name = name.clone();
             wasm_bindgen_futures::spawn_local(async move {
-                let url = format!("/experiments/{}/{}/run", ns, name);
+                let url = format!("/api/experiments/{}/{}/run", ns, name);
                 let _ = Request::post(&url).send().await;
             });
         })
