@@ -1,6 +1,6 @@
+use crate::routes::Route;
 use yew::prelude::*;
 use yew_router::prelude::*;
-use crate::routes::Route;
 
 #[derive(Properties, PartialEq, Clone)]
 pub struct ExperimentItemProps {
@@ -22,9 +22,7 @@ fn experiment_item(props: &ExperimentItemProps) -> Html {
 
 #[function_component(Experiments)]
 pub fn experiments() -> Html {
-    let list = vec![
-        ("default".to_string(), "exp-sample".to_string()),
-    ];
+    let list = vec![("default".to_string(), "exp-sample".to_string())];
     html! {
         <div>
             <h2>{"Experiments"}</h2>
@@ -32,4 +30,3 @@ pub fn experiments() -> Html {
         </div>
     }
 }
-

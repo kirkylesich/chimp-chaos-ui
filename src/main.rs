@@ -2,9 +2,9 @@
 #![deny(warnings)]
 #![warn(clippy::pedantic)]
 
-mod routes;
 mod comps;
 mod pages;
+mod routes;
 
 use routes::switch;
 use yew::prelude::*;
@@ -25,4 +25,3 @@ fn app() -> Html {
 fn main() {
     yew::Renderer::<App>::new().render();
 }
-

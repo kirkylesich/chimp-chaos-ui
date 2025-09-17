@@ -1,8 +1,7 @@
-mod home;
-mod experiments;
 mod experiment_details;
+mod experiments;
+mod home;
 
-pub use home::Home;
-pub use experiments::Experiments;
 pub use experiment_details::ExperimentDetails;
-
+pub use experiments::Experiments;
+pub use home::Home;

@@ -15,7 +15,9 @@ struct StatusDto {
 
 #[function_component(ExperimentDetails)]
 pub fn experiment_details(props: &Props) -> Html {
-    let status = use_state(|| StatusDto { phase: "Unknown".into() });
+    let status = use_state(|| StatusDto {
+        phase: "Unknown".into(),
+    });
     let ns = props.ns.clone();
     let name = props.name.clone();
     {
@@ -27,7 +29,9 @@ pub fn experiment_details(props: &Props) -> Html {
             wasm_bindgen_futures::spawn_local(async move {
                 let url = format!("/api/experiments/{}/{}/status", ns, name);
                 if let Ok(resp) = Request::get(&url).send().await {
-                    if let Ok(json) = resp.json::<StatusDto>().await { status.set(json); }
+                    if let Ok(json) = resp.json::<StatusDto>().await {
+                        status.set(json);
+                    }
                 }
             });
             || ()
@@ -59,4 +63,3 @@ pub fn experiment_details(props: &Props) -> Html {
         </div>
     }
 }
-
